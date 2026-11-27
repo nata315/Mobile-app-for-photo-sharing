@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name" translatable="false">Mobile-app-for-photo-sharing</string>
+    <string name="textLogin">login</string>
+    <string name="textRegistration">registration</string>
+    <string name="textEmail">Email</string>
+    <string name="textConfirmationCode">confirmation code</string>
+    <string name="textSendTheCode">send the code</string>
+    <string name="textLogInAc">log in</string>
+    <string name="textEntrance">entrance</string>
+    <string name="textUser">user</string>
+    <string name="textNoComments">no comments</string>
+    <string name="textAddComment">add a comment</string>
+    <string name="textFriends">friends</string>
+    <string name="textPublications">publications</string>
+    <string name="textNoPublications">no publications</string>
+    <string name="textPublicationFeed">publication feed</string>
+    <string name="textListOfFriends">list of friends</string>
+    <string name="textNotifications">notifications</string>
+    <string name="textNoNotifications">There are no notifications.</string>
+    <string name="textNoFriends">no friends</string>
+    <string name="textToSend">to send</string>
+    <string name="textEnterTheText">enter the text</string>
+    <string name="textEdit">edit</string>
+    <string name="textToAnswer">to answer</string>
+    <string name="textChoosePhoto">choose a photo</string>
+    <string name="textSentPhoto">sent a photo</string>
+    <string name="textSentFriendRequest">sent a friend request</string>
+    <string name="textSettings">settings</string>
+    <string name="textChangeTheLanguage">change the language</string>
+    <string name="textHowToUse">how to use</string>
+    <string name="textUserAgreement">user agreement</string>
+    <string name="textWriteToSupport">write to support</string>
+    <string name="textDeleteTheAccount">delete the account</string>
+    <string name="textAddFriend">add a friend</string>
+    <string name="textInsertFriendshipCode">insert the friendship code</string>
+    <string name="textGeneratedFriendshipCode">generated friendship code</string>
+</resources>
