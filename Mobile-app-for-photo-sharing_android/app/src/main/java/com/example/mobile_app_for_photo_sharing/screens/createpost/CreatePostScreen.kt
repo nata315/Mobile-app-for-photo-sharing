@@ -25,12 +25,14 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -63,21 +65,35 @@ fun CreatePostScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
 
             ){
-                Image(
-                    painter = ColorPainter(Color.Gray),
-                    modifier = Modifier.size(350.dp).padding(horizontal = 0.dp,vertical = 20.dp).clip(RoundedCornerShape(16.dp)),
-                    contentDescription = stringResource(R.string.textChoosePhoto)
-                )
+                Box(
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = ColorPainter(Color.Gray),
+                        modifier = Modifier.size(350.dp)
+                            .padding(horizontal = 0.dp, vertical = 20.dp)
+                            .shadow(10.dp, shape = RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(16.dp)),
+                        contentDescription = stringResource(R.string.textChoosePhoto)
+                    )
+                    Text(
+                        text = stringResource(R.string.textChoosePhoto),
+                        color = AppColors.White,
+                        fontSize = 45.sp
+                    )
+                }
                 Button(
                     onClick = {},
+                    modifier = Modifier.widthIn(350.dp),
                     shape = RoundedCornerShape(40.dp),
                     colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.Text,       // цвет текста
-                        containerColor = AppColors.Lavender)     // цвет фона
+                        contentColor = AppColors.White,       // цвет текста
+                        containerColor = AppColors.PurpleButton)     // цвет фона
 
                 ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
                 Button(
                     onClick = {},
+                    modifier = Modifier.widthIn(350.dp),
                     shape = RoundedCornerShape(40.dp),
                     colors = ButtonDefaults.buttonColors(
                         contentColor = AppColors.Text,       // цвет текста

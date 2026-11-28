@@ -8,4 +8,5 @@ object AppColors {
     val Accent = Color(0xFFE9ED4B)
     val Text = Color(0xFF222222)
     val White = Color(0xFFFFFFFF)
+    val PurpleButton = Color(0xFF6C5BA4)
 }
