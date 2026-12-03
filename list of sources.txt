@@ -3,3 +3,5 @@ https://metanit.com/kotlin/jetpack/4.2.php
 https://metanit.com/kotlin/jetpack/7.1.php
 https://metanit.com/kotlin/jetpack/2.2.php
 https://metanit.com/kotlin/jetpack/3.3.php
+https://metanit.com/kotlin/jetpack/4.3.php
+https://metanit.com/kotlin/jetpack/2.4.php!!!!

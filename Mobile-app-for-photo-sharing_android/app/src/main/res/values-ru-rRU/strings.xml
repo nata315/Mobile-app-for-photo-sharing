@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mobile-app-for-photo-sharing</string>
+    <string name="textLogin">вход</string>
+    <string name="textRegistration">регистрация</string>
+    <string name="textEmail">Электронная почта</string>
+    <string name="textConfirmationCode">код подтверждения</string>
+    <string name="textSendTheCode">отправить код</string>
+    <string name="textLogInAc">войти</string>
+    <string name="textEntrance">вход</string>
+    <string name="textUser">пользователь</string>
+    <string name="textUserName">имя пользователя</string>
+    <string name="textNoComments">нет комментариев</string>
+    <string name="textAddComment">добавить комментарий</string>
+    <string name="textFriends">друзья</string>
+    <string name="textPublications">публикации</string>
+    <string name="textNoPublications">нет публикаций</string>
+    <string name="textPublicationFeed">лента публикаций</string>
+    <string name="textListOfFriends">список друзей</string>
+    <string name="textNotifications">уведомления</string>
+    <string name="textNoNotifications">Уведомлений нет</string>
+    <string name="textNoFriends">нет друзей</string>
+    <string name="textToSend">отправить</string>
+    <string name="textEnterTheText">введите текст</string>
+    <string name="textEdit">редактировать</string>
+    <string name="textToAnswer">ответить</string>
+    <string name="textChoosePhoto">выбрать фото</string>
+    <string name="textSentPhoto">отправил(а) фото</string>
+    <string name="textSentFriendRequest">отправил(а) заявку в друзья</string>
+    <string name="textSettings">настройки</string>
+    <string name="textChangeTheLanguage">сменить язык</string>
+    <string name="textHowToUse">как пользоваться</string>
+    <string name="textUserAgreement">пользовательское соглашение</string>
+    <string name="textWriteToSupport">написать в поддержку</string>
+    <string name="textDeleteTheAccount">удалить аккаунт</string>
+    <string name="textAddFriend">добавить друга</string>
+    <string name="textInsertFriendshipCode">введите код дружбы</string>
+    <string name="textGeneratedFriendshipCode">сгенерированный код дружбы</string>
+    <string name="textSave">сохранить</string>
+    <string name="textCancel">отменить</string>
+</resources>

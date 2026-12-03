@@ -57,49 +57,49 @@ fun CreatePostScreen(
             message = "",
             onSettingsClick = onSettingsClick
         )
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(AppColors.FeedBackground),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(AppColors.FeedBackground),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
 
-            ){
-                Box(
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = ColorPainter(Color.Gray),
-                        modifier = Modifier.size(350.dp)
-                            .padding(horizontal = 0.dp, vertical = 20.dp)
-                            .shadow(10.dp, shape = RoundedCornerShape(16.dp))
-                            .clip(RoundedCornerShape(16.dp)),
-                        contentDescription = stringResource(R.string.textChoosePhoto)
-                    )
-                    Text(
-                        text = stringResource(R.string.textChoosePhoto),
-                        color = AppColors.White,
-                        fontSize = 45.sp
-                    )
-                }
-                Button(
-                    onClick = {},
-                    modifier = Modifier.widthIn(350.dp),
-                    shape = RoundedCornerShape(40.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.White,       // цвет текста
-                        containerColor = AppColors.PurpleButton)     // цвет фона
+        ){
+            Box(
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = ColorPainter(Color.Gray),
+                    modifier = Modifier.size(350.dp)
+                        .padding(horizontal = 0.dp, vertical = 20.dp)
+                        .shadow(10.dp, shape = RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp)),
+                    contentDescription = stringResource(R.string.textChoosePhoto)
+                )
+                Text(
+                    text = stringResource(R.string.textChoosePhoto),
+                    color = AppColors.White,
+                    fontSize = 45.sp
+                )
+            }
+            Button(
+                onClick = {},
+                modifier = Modifier.widthIn(350.dp),
+                shape = RoundedCornerShape(40.dp),
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = AppColors.White,       // цвет текста
+                    containerColor = AppColors.PurpleButton)     // цвет фона
 
-                ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
-                Button(
-                    onClick = {},
-                    modifier = Modifier.widthIn(350.dp),
-                    shape = RoundedCornerShape(40.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.Text,       // цвет текста
-                        containerColor = AppColors.Accent)     // цвет фона
+            ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
+            Button(
+                onClick = {},
+                modifier = Modifier.widthIn(350.dp),
+                shape = RoundedCornerShape(40.dp),
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = AppColors.Text,       // цвет текста
+                    containerColor = AppColors.Accent)     // цвет фона
 
-                ) { Text(stringResource(R.string.textSentPhoto), fontSize = 25.sp) }
+            ) { Text(stringResource(R.string.textSentPhoto), fontSize = 25.sp) }
 
 
         }

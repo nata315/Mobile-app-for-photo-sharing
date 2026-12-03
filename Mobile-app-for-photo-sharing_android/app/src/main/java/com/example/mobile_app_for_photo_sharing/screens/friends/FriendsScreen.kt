@@ -23,6 +23,8 @@ import com.example.mobile_app_for_photo_sharing.data.model.Friend
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 import java.nio.file.WatchEvent
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.res.stringResource
+import com.example.mobile_app_for_photo_sharing.R
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
 
 
@@ -39,7 +41,7 @@ fun FriendsScreen(//просмотр списка друзей
     ){
         //верхняя панель
         TopIcon(
-            message = "список друзей",
+            message = stringResource(R.string.textListOfFriends),
             onSettingsClick = onSettingsClick
         )
         //список
@@ -47,7 +49,7 @@ fun FriendsScreen(//просмотр списка друзей
             modifier = Modifier.weight(1f)
         ){
             if (friends.isEmpty()){
-                EmptyState("Нет друзей")
+                EmptyState(stringResource(R.string.textNoFriends))
             }
             else {
                 LazyColumn(
@@ -77,7 +79,7 @@ fun FriendsScreen(//просмотр списка друзей
             ){
                 Icon(
                     imageVector = Icons.Outlined.PersonAdd,
-                    contentDescription = "Добавить друга",
+                    contentDescription = stringResource(R.string.textAddFriend),
                     tint = AppColors.Text
                 )
             }

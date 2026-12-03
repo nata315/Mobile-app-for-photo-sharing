@@ -20,7 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.mobile_app_for_photo_sharing.R
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 @Composable
@@ -41,7 +43,7 @@ fun TopIcon(
         IconButton(onClick = onSettingsClick){
             Icon(
                 imageVector = Icons.Outlined.Settings,
-                contentDescription = "Настройки",
+                contentDescription = stringResource(R.string.textSettings),
                 tint = AppColors.Text
             )
         }

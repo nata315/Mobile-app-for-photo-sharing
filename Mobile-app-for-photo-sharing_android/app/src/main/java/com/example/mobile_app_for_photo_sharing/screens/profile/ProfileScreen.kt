@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.mobile_app_for_photo_sharing.components.EmptyState
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
@@ -28,7 +29,7 @@ fun ProfileScreen(
         modifier = Modifier.fillMaxWidth().background(AppColors.FeedBackground)
     ) {
         TopIcon(
-            message = "профиль пользователя",
+            message = "",
             onSettingsClick = onSettingsClick
         )
         //основная часть
