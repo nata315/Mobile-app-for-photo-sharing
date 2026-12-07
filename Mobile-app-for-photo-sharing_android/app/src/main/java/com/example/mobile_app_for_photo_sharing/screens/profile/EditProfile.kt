@@ -25,6 +25,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -40,15 +44,18 @@ import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 @Composable
 fun EditProfile(){
+    var email by remember { mutableStateOf("") }
+    var userName by remember { mutableStateOf("") }
     Box(
         modifier = Modifier
             .widthIn(350.dp)
             .height(600.dp)
-            .background(AppColors.SkyBlue)
-            .padding(horizontal = 0.dp, vertical = 20.dp)
             .shadow(10.dp, shape = RoundedCornerShape(25.dp))
-            .clip(RoundedCornerShape(25.dp)),
+            .clip(RoundedCornerShape(25.dp))
+            .background(AppColors.SkyBlue)
+            .padding(horizontal = 0.dp, vertical = 20.dp),
         contentAlignment = Alignment.TopCenter
+
     ) {
         Column(
             //verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -74,22 +81,25 @@ fun EditProfile(){
                 }
             }
             Box(//картинка профиля с нажатием ( добавить нажатие )
+                modifier = Modifier
+                    .padding(vertical = 20.dp)
+                    .size(250.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = ColorPainter(Color.Gray),
-                    modifier = Modifier.size(250.dp)
-                        .padding(horizontal = 0.dp, vertical = 20.dp)
+                    modifier = Modifier
+                        .fillMaxSize()
                         .shadow(10.dp, shape = CircleShape)
                         .clip(CircleShape),
                     contentDescription = stringResource(R.string.textChoosePhoto)
                 )
                 Image(
                     painter = ColorPainter(Color.White),
-                    modifier = Modifier.size(250.dp)
-                        .padding(horizontal = 0.dp, vertical = 20.dp)
-                        .shadow(10.dp, shape = CircleShape)
-                        .clip(CircleShape).alpha(0.5f),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                        .alpha(0.5f),
                     contentDescription = stringResource(R.string.textChoosePhoto)
                 )
                 IconButton(onClick = { }){
@@ -102,26 +112,52 @@ fun EditProfile(){
                 }
             }
             TextField(
-                value = stringResource(R.string.textUserName),
-                placeholder = { Text(stringResource(R.string.textUserName)) },
-                onValueChange = {},//функцию обработки ввода текста
+                value = userName,
+                onValueChange = { userName = it },
+                modifier = Modifier
+                    .widthIn(300.dp)
+                    .padding(vertical = 5.dp),
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.textUserName),
+                        color = AppColors.Text
+                    )
+                },
+                //keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 colors = TextFieldDefaults.colors(
-                    unfocusedTextColor = AppColors.GreyText,
-                    focusedTextColor = AppColors.Text
-                    //цвет фона?
-                )
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedTextColor = AppColors.Text,
+                    unfocusedTextColor = AppColors.Text
+                ),
+                singleLine = true
             )
             TextField(
-                value = stringResource(R.string.textEmail),
-                placeholder = { Text(stringResource(R.string.textEmail)) },
-                onValueChange = {},//функцию обработки ввода текста
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                value = email,
+                onValueChange = { email = it },
+                modifier = Modifier
+                    .widthIn(300.dp)
+                    .padding(vertical = 5.dp),
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.textEmail),
+                        color = AppColors.Text
+                    )
+                },
+                //keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 colors = TextFieldDefaults.colors(
-                    unfocusedTextColor = AppColors.GreyText,
-                    focusedTextColor = AppColors.Text
-                    //цвет фона?
-                )
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedTextColor = AppColors.Text,
+                    unfocusedTextColor = AppColors.Text
+                ),
+                singleLine = true
             )
+
         }
     }
 }

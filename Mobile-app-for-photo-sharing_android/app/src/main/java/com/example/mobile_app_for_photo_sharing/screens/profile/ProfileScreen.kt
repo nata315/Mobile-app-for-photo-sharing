@@ -33,9 +33,20 @@ fun ProfileScreen(
             onSettingsClick = onSettingsClick
         )
         //основная часть
-        EmptyState(
-            message = "Здесь будет профиль пользователя",
-            modifier = Modifier.weight(1f)
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(AppColors.FeedBackground)
+                .padding(vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+
+        ){
+            //проверить состояние аутентификации с бд и показать нужный экран
+
+
+            Login();//->//EditProfile();->//ProfileView();
+        }
+
     }
 }

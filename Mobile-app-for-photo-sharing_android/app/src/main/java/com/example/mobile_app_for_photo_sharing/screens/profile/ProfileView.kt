@@ -22,6 +22,8 @@ import androidx.compose.material.icons.outlined.AddAPhoto
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Done
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -44,15 +46,52 @@ import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 @Composable
 fun ProfileView(){
     Column() {
-        Row(){
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween
+        ){
             Column() {
-                //3 строчки
+                Text(
+                    text = stringResource(R.string.textUser),
+                    color = AppColors.Text,
+                    fontSize = 20.sp
+                )
+                Text(
+                    text = stringResource(R.string.textFriends),
+                    color = AppColors.PurpleButton,
+                    fontSize = 20.sp
+                )
+                Text(
+                    text = stringResource(R.string.textPublications),
+                    color = AppColors.PurpleButton,
+                    fontSize = 20.sp
+                )
                 //кнопка
+                Button(
+                    onClick = {},
+                    modifier = Modifier.widthIn(100.dp).padding(vertical = 20.dp),
+                    shape = RoundedCornerShape(60.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        contentColor = AppColors.White,       // цвет текста
+                        containerColor = AppColors.PurpleButton)     // цвет фона
+
+                ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
+
             }
-            Image()
+            Image(
+                painter = ColorPainter(Color.Gray),
+                modifier = Modifier.size(100.dp)
+                    .padding(horizontal = 0.dp, vertical = 20.dp)
+                    .shadow(10.dp, shape = CircleShape)
+                    .clip(CircleShape),
+                contentDescription = stringResource(R.string.textUser)
+            )
         }
         Box(
             //голубой
+            modifier = Modifier
+                .widthIn(350.dp)
+                .height(600.dp)
+                .background(AppColors.SkyBlue)
         ){
             //генерировать список по 2 последних фото
             //https://metanit.com/kotlin/jetpack/2.4.php
