@@ -40,47 +40,60 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.mobile_app_for_photo_sharing.screens.profile.EditProfile
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 
 @Composable
-fun ProfileView(){
-    Column() {
+fun ProfileView(
+    //EditProfile:()->Unit
+){
+    Column(
+        modifier = Modifier.padding(15.dp)
+    ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween
         ){
-            Column() {
-                Text(
-                    text = stringResource(R.string.textUser),
-                    color = AppColors.Text,
-                    fontSize = 20.sp
-                )
-                Text(
-                    text = stringResource(R.string.textFriends),
-                    color = AppColors.PurpleButton,
-                    fontSize = 20.sp
-                )
-                Text(
-                    text = stringResource(R.string.textPublications),
-                    color = AppColors.PurpleButton,
-                    fontSize = 20.sp
-                )
-                //кнопка
-                Button(
-                    onClick = {},
-                    modifier = Modifier.widthIn(100.dp).padding(vertical = 20.dp),
-                    shape = RoundedCornerShape(60.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.White,       // цвет текста
-                        containerColor = AppColors.PurpleButton)     // цвет фона
+            Box(
+                modifier = Modifier.widthIn(220.dp).padding(start = 8.dp)
+            ) {
+                Column() {
+                    Text(
+                        text = stringResource(R.string.textUser),
+                        color = AppColors.Text,
+                        fontSize = 20.sp
+                    )
+                    Text(
+                        text = stringResource(R.string.textFriends),
+                        color = AppColors.PurpleButton,
+                        fontSize = 20.sp
+                    )
+                    Text(
+                        text = stringResource(R.string.textPublications),
+                        color = AppColors.PurpleButton,
+                        fontSize = 20.sp
+                    )
+                    //кнопка
+                    Button(
+                        onClick = {
+                            //EditProfile();
+                        },
+                        modifier = Modifier.widthIn(200.dp).padding(vertical = 20.dp),
+                        shape = RoundedCornerShape(60.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            contentColor = AppColors.White,       // цвет текста
+                            containerColor = AppColors.PurpleButton
+                        )     // цвет фона
 
-                ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
+                    ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
 
+                }
             }
+
             Image(
                 painter = ColorPainter(Color.Gray),
-                modifier = Modifier.size(100.dp)
-                    .padding(horizontal = 0.dp, vertical = 20.dp)
+                modifier = Modifier
+                    .padding(horizontal = 0.dp).size(150.dp).padding(bottom = 8.dp)
                     .shadow(10.dp, shape = CircleShape)
                     .clip(CircleShape),
                 contentDescription = stringResource(R.string.textUser)
@@ -89,10 +102,17 @@ fun ProfileView(){
         Box(
             //голубой
             modifier = Modifier
-                .widthIn(350.dp)
+                .widthIn(300.dp)
                 .height(600.dp)
                 .background(AppColors.SkyBlue)
         ){
+            //если нет фото
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = stringResource(R.string.textNoPublications))
+            }
             //генерировать список по 2 последних фото
             //https://metanit.com/kotlin/jetpack/2.4.php
         }

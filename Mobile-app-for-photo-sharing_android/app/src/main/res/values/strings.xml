@@ -33,6 +33,7 @@
     <string name="textWriteToSupport">write to support</string>
     <string name="textDeleteTheAccount">delete the account</string>
     <string name="textAddFriend">add a friend</string>
+    <string name="textDeleteFriend">delete a friend</string>
     <string name="textInsertFriendshipCode">insert the friendship code</string>
     <string name="textGeneratedFriendshipCode">generated friendship code</string>
     <string name="textSave">save</string>

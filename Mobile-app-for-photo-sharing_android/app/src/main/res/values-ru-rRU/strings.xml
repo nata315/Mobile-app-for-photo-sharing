@@ -34,6 +34,7 @@
     <string name="textWriteToSupport">написать в поддержку</string>
     <string name="textDeleteTheAccount">удалить аккаунт</string>
     <string name="textAddFriend">добавить друга</string>
+    <string name="textDeleteFriend">удалить друга</string>
     <string name="textInsertFriendshipCode">введите код дружбы</string>
     <string name="textGeneratedFriendshipCode">сгенерированный код дружбы</string>
     <string name="textSave">сохранить</string>

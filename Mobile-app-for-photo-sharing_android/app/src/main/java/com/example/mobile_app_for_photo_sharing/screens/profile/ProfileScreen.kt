@@ -24,6 +24,7 @@ fun ProfileScreen(
     onNotifycationsClick: () -> Unit,
     onProfileClick: () -> Unit,
     onSettingsClick: () -> Unit
+    //EditProfile:()->Unit
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().background(AppColors.FeedBackground)
@@ -45,7 +46,9 @@ fun ProfileScreen(
             //проверить состояние аутентификации с бд и показать нужный экран
 
 
-            Login();//->//EditProfile();->//ProfileView();
+            //Login();//->//
+            //EditProfile();//->//
+            ProfileView()//EditProfile);
         }
 
     }

@@ -7,5 +7,6 @@ enum class AppDestination {
     CREATE_POST,
     NOTIFICATIONS,
     PROFILE,
-    SETTINGS
+    SETTINGS,
+    EDITPROFILE
 }
