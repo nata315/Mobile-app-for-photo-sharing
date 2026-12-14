@@ -43,9 +43,13 @@ import androidx.compose.ui.unit.sp
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 @Composable
-fun EditProfile(){
+fun EditProfile(
+    onSaveClick: () -> Unit = {},
+    onCancelClick: () -> Unit = {}
+){
     var email by remember { mutableStateOf("") }
     var userName by remember { mutableStateOf("") }
+
     Box(
         modifier = Modifier
             .widthIn(350.dp)
@@ -65,14 +69,14 @@ fun EditProfile(){
                 modifier = Modifier.widthIn(350.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ){
-                IconButton(onClick = {  }){
+                IconButton(onClick = onSaveClick){
                     Icon(
                         imageVector = Icons.Outlined.Done,
                         contentDescription = stringResource(R.string.textSave),
                         tint = AppColors.Text
                     )
                 }
-                IconButton(onClick = { }){
+                IconButton(onClick = onCancelClick){
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = stringResource(R.string.textCancel),

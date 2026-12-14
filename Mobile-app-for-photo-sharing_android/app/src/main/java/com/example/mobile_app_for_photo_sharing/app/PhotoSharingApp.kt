@@ -26,13 +26,54 @@ import com.example.mobile_app_for_photo_sharing.screens.friends.FriendsScreen
 import com.example.mobile_app_for_photo_sharing.screens.notifications.NotificationsScreen
 import com.example.mobile_app_for_photo_sharing.screens.profile.ProfileScreen
 import com.example.mobile_app_for_photo_sharing.components.AppBottomBar
+import com.example.mobile_app_for_photo_sharing.navigation.AppDestination.*
 import com.example.mobile_app_for_photo_sharing.screens.createpost.CreatePostScreen
+import com.example.mobile_app_for_photo_sharing.screens.profile.EditProfile
 
 import kotlinx.coroutines.launch
-
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mobile_app_for_photo_sharing.screens.profile.Login
+import com.example.mobile_app_for_photo_sharing.screens.profile.LoginViewModel
+import com.example.mobile_app_for_photo_sharing.screens.profile.AuthDestination
 @Composable
 fun PhotoSharingApp() {
+    val loginViewModel: LoginViewModel = viewModel()
+    val loginState by loginViewModel.uiState.collectAsState()
 
+    var isAuthenticated by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    LaunchedEffect(loginState.destination) {
+        when (loginState.destination) {
+            AuthDestination.HOME -> {
+                isAuthenticated = true
+            }
+
+            AuthDestination.COMPLETE_PROFILE -> {
+                // Позже добавим отдельный экран заполнения профиля.
+                isAuthenticated = true
+            }
+
+            null -> Unit
+        }
+    }
+
+    if (!isAuthenticated) {
+        Login(
+            viewModel = loginViewModel,
+            onNavigate = { destination ->
+                when (destination) {
+                    AuthDestination.HOME,
+                    AuthDestination.COMPLETE_PROFILE -> {
+                        isAuthenticated = true
+                    }
+                }
+            }
+        )
+        return
+    }
     // Репозиторий создается один раз
     val friendRepository = remember {
         InMemoryFriendRepository()
@@ -81,37 +122,37 @@ fun PhotoSharingApp() {
         ) {
             when (currentDestination) {
 
-                AppDestination.FEED -> {
+                FEED -> {
                     FeedScreen(
                         onFriendsClick = {
-                            currentDestination = AppDestination.FRIENDS
+                            currentDestination = FRIENDS
                         },
                         onGalleryClick = {
-                            currentDestination = AppDestination.GALLERY
+                            currentDestination = GALLERY
                         },
                         onCreateClick = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onNotifycationsClick = {
-                            currentDestination = AppDestination.NOTIFICATIONS
+                            currentDestination = NOTIFICATIONS
                         },
                         onProfileClick = {
-                            currentDestination = AppDestination.PROFILE
+                            currentDestination = PROFILE
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
+                            currentDestination = SETTINGS
                         }
                     )
                 }
 
-                AppDestination.FRIENDS -> {
+                FRIENDS -> {
                     FriendsScreen(
                         friends = friends,
                         onAddFriendClick = {
                             // Позже откроем форму добавления друга
                         },
                         onSendToFriend = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onRemoveFriend = { friend ->
                             coroutineScope.launch {
@@ -119,105 +160,118 @@ fun PhotoSharingApp() {
                             }
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
+                            currentDestination = SETTINGS
                         }
                     )
                 }
 
-                AppDestination.GALLERY -> {
+                GALLERY -> {
                     FeedScreen(
                         onFriendsClick = {
-                            currentDestination = AppDestination.FRIENDS
+                            currentDestination = FRIENDS
                         },
                         onGalleryClick = {
-                            currentDestination = AppDestination.GALLERY
+                            currentDestination = GALLERY
                         },
                         onCreateClick = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onNotifycationsClick = {
-                            currentDestination = AppDestination.NOTIFICATIONS
+                            currentDestination = NOTIFICATIONS
                         },
                         onProfileClick = {
-                            currentDestination = AppDestination.PROFILE
+                            currentDestination = PROFILE
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
+                            currentDestination = SETTINGS
                         }
                     )
                 }
 
-                AppDestination.CREATE_POST -> {
+                CREATE_POST -> {
                     CreatePostScreen(
                         onFriendsClick = {
-                            currentDestination = AppDestination.FRIENDS
+                            currentDestination = FRIENDS
                         },
                         onGalleryClick = {
-                            currentDestination = AppDestination.GALLERY
+                            currentDestination = GALLERY
                         },
                         onCreateClick = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onNotifycationsClick = {
-                            currentDestination = AppDestination.NOTIFICATIONS
+                            currentDestination = NOTIFICATIONS
                         },
                         onProfileClick = {
-                            currentDestination = AppDestination.PROFILE
+                            currentDestination = PROFILE
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
+                            currentDestination = SETTINGS
                         }
                     )
                 }
 
-                AppDestination.NOTIFICATIONS -> {
+                NOTIFICATIONS -> {
                     NotificationsScreen(
                         onFriendsClick = {
-                            currentDestination = AppDestination.FRIENDS
+                            currentDestination = FRIENDS
                         },
                         onGalleryClick = {
-                            currentDestination = AppDestination.GALLERY
+                            currentDestination = GALLERY
                         },
                         onCreateClick = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onNotifycationsClick = {
-                            currentDestination = AppDestination.NOTIFICATIONS
+                            currentDestination = NOTIFICATIONS
                         },
                         onProfileClick = {
-                            currentDestination = AppDestination.PROFILE
+                            currentDestination = PROFILE
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
+                            currentDestination = SETTINGS
                         }
                     )
                 }
 
-                AppDestination.PROFILE -> {
+                PROFILE -> {
                     ProfileScreen(
                         onFriendsClick = {
-                            currentDestination = AppDestination.FRIENDS
+                            currentDestination = FRIENDS
                         },
                         onGalleryClick = {
-                            currentDestination = AppDestination.GALLERY
+                            currentDestination = GALLERY
                         },
                         onCreateClick = {
-                            currentDestination = AppDestination.CREATE_POST
+                            currentDestination = CREATE_POST
                         },
                         onNotifycationsClick = {
-                            currentDestination = AppDestination.NOTIFICATIONS
+                            currentDestination = NOTIFICATIONS
                         },
                         onProfileClick = {
-                            currentDestination = AppDestination.PROFILE
+                            currentDestination = PROFILE
                         },
                         onSettingsClick = {
-                            currentDestination = AppDestination.SETTINGS
-                        }
+                            currentDestination = SETTINGS
+                        },
+                        onEditProfileClick = { currentDestination = EDITPROFILE }
                     )
                 }
 
-                AppDestination.SETTINGS -> {
+                SETTINGS -> {
                     PlaceholderScreen(stringResource(R.string.textSettings))
+                }
+
+                EDITPROFILE -> {
+                    EditProfile(
+                        onSaveClick = {
+                            // здесь можно сохранить данные в репозиторий
+                            currentDestination = PROFILE
+                        },
+                        onCancelClick = {
+                            currentDestination = PROFILE
+                        }
+                    )
                 }
             }
         }

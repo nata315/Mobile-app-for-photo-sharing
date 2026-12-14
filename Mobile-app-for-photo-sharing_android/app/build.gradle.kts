@@ -1,8 +1,26 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+val secrets = Properties().apply {
+    val file = rootProject.file("secrets.properties")
+
+    require(file.exists()) {
+        "Не найден secrets.properties в корне проекта"
+    }
+
+    file.inputStream().use {
+        load(it)
+    }
 }
 
+val supabaseUrl = secrets.getProperty("SUPABASE_URL")
+    ?: error("SUPABASE_URL не указан")
+
+val supabaseKey = secrets.getProperty("SUPABASE_PUBLISHABLE_KEY")
+    ?: error("SUPABASE_PUBLISHABLE_KEY не указан")
 android {
     namespace = "com.example.mobile_app_for_photo_sharing"
     compileSdk {
@@ -11,12 +29,24 @@ android {
 
     defaultConfig {
         applicationId = "com.example.mobile_app_for_photo_sharing"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        //для бд
+        buildConfigField(
+            "String",
+            "SUPABASE_URL",
+            "\"$supabaseUrl\""
+        )
+        buildConfigField(
+            "String",
+            "SUPABASE_PUBLISHABLE_KEY",
+            "\"$supabaseKey\""
+        )
     }
 
     buildTypes {
@@ -33,10 +63,13 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true//для бд
     }
+
 }
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -55,4 +88,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Supabase SDK
+// Supabase
+    implementation(platform(libs.supabase.bom))
+    implementation(libs.supabase.auth)
+    implementation(libs.supabase.postgrest)
+    implementation("androidx.navigation:navigation-compose:2.9.7")
+    // Ktor
+    implementation(libs.ktor.client.android)
+    implementation(
+        "io.github.jan-tennert.supabase:auth-kt"
+    )
+
 }

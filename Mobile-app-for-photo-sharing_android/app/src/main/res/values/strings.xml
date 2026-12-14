@@ -38,4 +38,8 @@
     <string name="textGeneratedFriendshipCode">generated friendship code</string>
     <string name="textSave">save</string>
     <string name="textCancel">cancel</string>
+    <string name="textEnterValidEmail">Enter a valid email address.</string>
+    <string name="textCoseNotSent">The code could not be sent.</string>
+    <string name="textEnterCode">Enter the six‑digit code.</string>
+    <string name="textInvalidCode">Invalid code</string>
 </resources>

@@ -23,6 +23,12 @@ import com.example.mobile_app_for_photo_sharing.data.model.Friend
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 import java.nio.file.WatchEvent
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.Checkbox
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.example.mobile_app_for_photo_sharing.R
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
@@ -36,9 +42,10 @@ fun FriendsScreen(//просмотр списка друзей
     onRemoveFriend: (Friend) -> Unit,
     onSettingsClick:()->Unit
 ){
+
     Column(
         modifier = Modifier.fillMaxSize().background(AppColors.FeedBackground)
-    ){
+    ) {
         //верхняя панель
         TopIcon(
             message = stringResource(R.string.textListOfFriends),
@@ -46,22 +53,21 @@ fun FriendsScreen(//просмотр списка друзей
         )
         //список
         Box(
-            modifier = Modifier.weight(1f)
-        ){
-            if (friends.isEmpty()){
+            modifier = Modifier.background(AppColors.FeedInBackground).padding(16.dp).fillMaxWidth()//хз
+        ) {
+            if (friends.isEmpty()) {
                 EmptyState(stringResource(R.string.textNoFriends))
-            }
-            else {
+            } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
                     contentPadding = PaddingValues(vertical = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
-                ){
+                ) {
                     items(
                         items = friends,
-                        key = {friend -> friend.id}
+                        key = { friend -> friend.id }
                     ) { friend ->
-                        FriendItem(
+                        PostFriendItem(
                             friend = friend,
                             onSendClick = { onSendToFriend(friend) },
                             onDeleteClick = { onRemoveFriend(friend) }
@@ -72,11 +78,12 @@ fun FriendsScreen(//просмотр списка друзей
             //кнопка добавления друга
             IconButton(
                 onClick = onAddFriendClick,
-                modifier = Modifier.align(Alignment.BottomStart).padding(30.dp).size(40.dp).background(
-                    color = AppColors.Lavender,
-                    shape = CircleShape
-                )
-            ){
+                modifier = Modifier.align(Alignment.BottomStart).padding(30.dp).size(40.dp)
+                    .background(
+                        color = AppColors.Lavender,
+                        shape = CircleShape
+                    )
+            ) {
                 Icon(
                     imageVector = Icons.Outlined.PersonAdd,
                     contentDescription = stringResource(R.string.textAddFriend),
@@ -93,7 +100,7 @@ private fun FriendItem(
     onDeleteClick: () -> Unit
 ){
     Row(
-        modifier = Modifier.fillMaxWidth().height(48.dp).background(AppColors.FeedBackground).padding(horizontal = 6.dp),
+        modifier = Modifier.fillMaxWidth().height(48.dp).background(AppColors.FeedBackground).padding(horizontal = 6.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ){
         //Временный текстовый аватар
@@ -131,5 +138,41 @@ private fun FriendItem(
                 tint = AppColors.Text
             )
         }
+    }
+}
+@Composable
+private fun PostFriendItem(
+    friend: Friend,
+    onSendClick: () -> Unit,
+    onDeleteClick: () -> Unit
+){
+    Row(
+        modifier = Modifier.fillMaxWidth().height(48.dp).background(AppColors.FeedBackground).padding(horizontal = 6.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ){
+        //Временный текстовый аватар
+        Box(
+            modifier = Modifier.size(34.dp).background(
+                color = AppColors.Lavender,
+                shape = CircleShape
+            ),
+            contentAlignment = Alignment.Center
+        ){
+            Text(
+                text = friend.name.take(1).uppercase(),
+                color = AppColors.Text
+            )
+        }
+        //имя друга
+        Text(
+            text = friend.name,
+            color = AppColors.Text,
+            modifier = Modifier.weight(1f).padding(start = 8.dp)
+        )
+        val checkedState = remember { mutableStateOf(false) }
+        Checkbox(
+            checked = checkedState.value,
+            onCheckedChange = { checkedState.value = it }
+        )
     }
 }

@@ -39,4 +39,9 @@
     <string name="textGeneratedFriendshipCode">сгенерированный код дружбы</string>
     <string name="textSave">сохранить</string>
     <string name="textCancel">отменить</string>
+    <string name="textEnterValidEmail">Введите корректный Email</string>
+    <string name="textCoseNotSent">Не удалось отправить код</string>
+    <string name="textEnterCode">Введите шестизначный код</string>
+    <string name="textInvalidCode">Неверный код</string>
+
 </resources>

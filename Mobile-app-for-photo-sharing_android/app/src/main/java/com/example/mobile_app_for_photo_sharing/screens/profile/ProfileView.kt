@@ -46,7 +46,7 @@ import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 @Composable
 fun ProfileView(
-    //EditProfile:()->Unit
+    onEditProfileClick:()->Unit
 ){
     Column(
         modifier = Modifier.padding(15.dp)
@@ -76,7 +76,7 @@ fun ProfileView(
                     //кнопка
                     Button(
                         onClick = {
-                            //EditProfile();
+                            onEditProfileClick();
                         },
                         modifier = Modifier.widthIn(200.dp).padding(vertical = 20.dp),
                         shape = RoundedCornerShape(60.dp),
