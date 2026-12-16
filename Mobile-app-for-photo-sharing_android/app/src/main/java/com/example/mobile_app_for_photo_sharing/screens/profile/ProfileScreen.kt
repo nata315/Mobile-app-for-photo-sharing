@@ -4,10 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -16,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobile_app_for_photo_sharing.components.EmptyState
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
@@ -30,10 +34,18 @@ fun ProfileScreen(
     onSettingsClick: () -> Unit,
     onEditProfileClick:()->Unit
 ) {
-    var isLogin by rememberSaveable { mutableStateOf(false) }
-    var isEditing by rememberSaveable { mutableStateOf(false) }
+    val profileViewModel: ProfileViewModel = viewModel()
+    val state by profileViewModel.uiState.collectAsState()
+
+    var isEditing by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    LaunchedEffect(Unit) {
+        profileViewModel.loadProfile()
+    }
     Column(
-        modifier = Modifier.fillMaxWidth().background(AppColors.FeedBackground)
+        modifier = Modifier.fillMaxSize().background(AppColors.FeedBackground)
     ) {
         TopIcon(
             message = "",
@@ -48,29 +60,41 @@ fun ProfileScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
 
-        ){
-
-            //проверить состояние аутентификации с бд и показать нужный экран
+        ) {
 
 
-            //Login();//->//
-            //EditProfile();//->//
-            //ProfileView(onEditProfileClick = onEditProfileClick)//EditProfile);
-            if (isLogin) {
-                if (isEditing) {
-                    EditProfile(
-                        onSaveClick = { isEditing = false },
-                        onCancelClick = { isEditing = false }
-                    )
-                } else {
-                    ProfileView(
-                        onEditProfileClick = { isEditing = true }
-                    )
+                if (state.isLoading) {
+                    CircularProgressIndicator()
+                }else if (state.profile != null) {
+
+                    if (isEditing) {
+                        EditProfile(
+                            username = state.profile!!.username,
+                            email = state.email,
+
+                            onSaveClick = { newUsername ->
+                                profileViewModel.saveProfile(newUsername) {
+                                    isEditing = false
+                                }
+                            },
+
+                            onCancelClick = {
+                                isEditing = false
+                            }
+                        )
+                    } else {
+                        ProfileView(
+                            username = state.profile!!.username,
+                            email = state.email,
+                            friendsCount = state.profile!!.friendsCount,
+                            publicationsCount = state.profile!!.publicationCount,
+                            onEditProfileClick = {
+                                isEditing = true
+                            }
+                        )
+                    }
                 }
-            } else {
-                //Login()
-                //переслать потом на редактирование если новый акаунт
-            }
+
         }
     }
 

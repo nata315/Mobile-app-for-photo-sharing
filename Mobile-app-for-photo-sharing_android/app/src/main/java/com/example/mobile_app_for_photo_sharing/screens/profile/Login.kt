@@ -30,6 +30,7 @@ fun Login(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+
     LaunchedEffect(uiState.destination) {
         uiState.destination?.let {
             onNavigate(it)
@@ -106,7 +107,7 @@ fun Login(
                     .clip(RoundedCornerShape(12.dp)),
                 placeholder = {
                     Text(
-                        text = "Пароль",
+                        text = stringResource(R.string.textPassword),
                         color = AppColors.GreyText
                     )
                 },
@@ -187,14 +188,6 @@ fun Login(
                     .padding(vertical = 8.dp)
             )
 
-            // Ошибка
-            uiState.error?.let { error ->
-                Text(
-                    text = error,
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 14.sp
-                )
-            }
         }
     }
 }

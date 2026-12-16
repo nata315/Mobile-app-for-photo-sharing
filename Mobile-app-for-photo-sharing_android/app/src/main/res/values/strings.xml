@@ -5,6 +5,7 @@
     <string name="textEmail">Email</string>
     <string name="textConfirmationCode">confirmation code</string>
     <string name="textSendTheCode">send the code</string>
+    <string name="textPassword">password</string>
     <string name="textLogInAc">log in</string>
     <string name="textEntrance">entrance</string>
     <string name="textUser">user</string>
@@ -42,4 +43,7 @@
     <string name="textCoseNotSent">The code could not be sent.</string>
     <string name="textEnterCode">Enter the six‑digit code.</string>
     <string name="textInvalidCode">Invalid code</string>
+    <string name="auth_error_invalid_email">Enter a valid email</string>
+    <string name="auth_error_password_too_short">Password must be at least 8 characters</string>
+    <string name="auth_error_logout_failed">Failed to log out of account</string>
 </resources>

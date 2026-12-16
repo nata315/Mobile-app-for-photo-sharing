@@ -46,8 +46,15 @@ import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
 @Composable
 fun ProfileView(
-    onEditProfileClick:()->Unit
-){
+    username: String,
+    email: String,
+    friendsCount: Int,
+    publicationsCount: Int,
+    onEditProfileClick: () -> Unit
+) {
+    val friends = stringResource(R.string.textFriends) + ": $friendsCount"
+    val publications = stringResource(R.string.textPublications) + ": $publicationsCount"
+
     Column(
         modifier = Modifier.padding(15.dp)
     ) {
@@ -57,19 +64,21 @@ fun ProfileView(
             Box(
                 modifier = Modifier.widthIn(220.dp).padding(start = 8.dp)
             ) {
-                Column() {
+                Column {
                     Text(
-                        text = stringResource(R.string.textUser),
+                        text = username,
                         color = AppColors.Text,
                         fontSize = 20.sp
                     )
+
                     Text(
-                        text = stringResource(R.string.textFriends),
+                        text = friends,
                         color = AppColors.PurpleButton,
                         fontSize = 20.sp
                     )
+
                     Text(
-                        text = stringResource(R.string.textPublications),
+                        text = publications,
                         color = AppColors.PurpleButton,
                         fontSize = 20.sp
                     )

@@ -67,7 +67,7 @@ fun FriendsScreen(//просмотр списка друзей
                         items = friends,
                         key = { friend -> friend.id }
                     ) { friend ->
-                        PostFriendItem(
+                        FriendItem(
                             friend = friend,
                             onSendClick = { onSendToFriend(friend) },
                             onDeleteClick = { onRemoveFriend(friend) }
