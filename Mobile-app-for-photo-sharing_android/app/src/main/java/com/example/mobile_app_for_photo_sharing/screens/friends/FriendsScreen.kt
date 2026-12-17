@@ -32,12 +32,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.example.mobile_app_for_photo_sharing.R
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
+import com.example.mobile_app_for_photo_sharing.screens.friends.AddFriendsScreen
 
 
 @Composable
 fun FriendsScreen(//просмотр списка друзей
     friends: List<Friend>,
-    onAddFriendClick: () -> Unit,
+    onAddFriendClick:  () -> Unit,
     onSendToFriend: (Friend) -> Unit,
     onRemoveFriend: (Friend) -> Unit,
     onSettingsClick:()->Unit
@@ -53,13 +54,19 @@ fun FriendsScreen(//просмотр списка друзей
         )
         //список
         Box(
-            modifier = Modifier.background(AppColors.FeedInBackground).padding(16.dp).fillMaxWidth()//хз
+            modifier = Modifier
+                .weight(1f)
+                .background(AppColors.FeedInBackground)
+                .padding(16.dp)
+                .fillMaxWidth()
         ) {
             if (friends.isEmpty()) {
                 EmptyState(stringResource(R.string.textNoFriends))
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 6.dp),
                     contentPadding = PaddingValues(vertical = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -75,10 +82,14 @@ fun FriendsScreen(//просмотр списка друзей
                     }
                 }
             }
-            //кнопка добавления друга
+
+            // кнопка добавления друга
             IconButton(
                 onClick = onAddFriendClick,
-                modifier = Modifier.align(Alignment.BottomStart).padding(30.dp).size(40.dp)
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(30.dp)
+                    .size(40.dp)
                     .background(
                         color = AppColors.Lavender,
                         shape = CircleShape

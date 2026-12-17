@@ -8,5 +8,6 @@ enum class AppDestination {
     NOTIFICATIONS,
     PROFILE,
     SETTINGS,
-    EDITPROFILE
+    EDITPROFILE,
+    ADD_FRIENDS
 }

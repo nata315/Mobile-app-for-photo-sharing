@@ -36,10 +36,12 @@ import com.example.mobile_app_for_photo_sharing.screens.profile.EditProfile
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mobile_app_for_photo_sharing.screens.friends.AddFriendsScreen
 import com.example.mobile_app_for_photo_sharing.screens.profile.Login
 import com.example.mobile_app_for_photo_sharing.screens.profile.LoginViewModel
 import com.example.mobile_app_for_photo_sharing.screens.profile.AuthDestination
 import com.example.mobile_app_for_photo_sharing.screens.settings.SettingsScreen
+
 
 @Composable
 fun PhotoSharingApp() {
@@ -80,7 +82,7 @@ fun PhotoSharingApp() {
             loginState.destination?.let { destination ->
                 when (destination) {
                     AuthDestination.HOME -> {
-                        currentDestination = AppDestination.FEED
+                        currentDestination = AppDestination.PROFILE
                         isAuthenticated = true
                     }
 
@@ -99,7 +101,7 @@ fun PhotoSharingApp() {
             onNavigate = { destination ->
                 when (destination) {
                     AuthDestination.HOME -> {
-                        currentDestination = AppDestination.FEED
+                        currentDestination = AppDestination.PROFILE
                         isAuthenticated = true
                     }
 
@@ -175,7 +177,7 @@ fun PhotoSharingApp() {
                         FriendsScreen(
                             friends = friends,
                             onAddFriendClick = {
-                                // Позже откроем форму добавления друга
+                                currentDestination = ADD_FRIENDS
                             },
                             onSendToFriend = {
                                 currentDestination = CREATE_POST
@@ -289,23 +291,35 @@ fun PhotoSharingApp() {
                             onLogoutClick = {
                                 loginViewModel.logout {
                                     isAuthenticated = false
-                                    currentDestination = AppDestination.FEED
+                                    currentDestination = FEED
                                 }
                             }
                         )
                     }
 
-                    EDITPROFILE -> {
-                        /*EditProfile(
-                            onSaveClick = {
-                                // здесь можно сохранить данные в репозиторий
-                                currentDestination = PROFILE
-                            },
-                            onCancelClick = {
-                                currentDestination = PROFILE
+                    SETTINGS -> {
+                        SettingsScreen(
+                            onLogoutClick = {
+                                loginViewModel.logout {
+                                    isAuthenticated = false
+                                    currentDestination = FEED
+                                }
                             }
-                        )*/
+                        )
                     }
+
+                    ADD_FRIENDS -> {
+                        AddFriendsScreen(
+                            onSettingsClick = {
+                                currentDestination = SETTINGS
+                            },
+                            onBackClick = {
+                                currentDestination = FRIENDS
+                            }
+                        )
+                    }
+
+                    EDITPROFILE -> TODO()
                 }
             }
         }

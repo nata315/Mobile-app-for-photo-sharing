@@ -46,4 +46,6 @@
     <string name="auth_error_invalid_email">Enter a valid email</string>
     <string name="auth_error_password_too_short">Password must be at least 8 characters</string>
     <string name="auth_error_logout_failed">Failed to log out of account</string>
+    <string name="textFriendSend">the request has been sent</string>">
+    <string name="textFriendNoSend">the user was not found</string>">
 </resources>

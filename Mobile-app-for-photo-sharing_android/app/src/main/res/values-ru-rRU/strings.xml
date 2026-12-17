@@ -47,6 +47,8 @@
     <string name="auth_error_invalid_email">Введите корректный Email</string>
     <string name="auth_error_password_too_short">Пароль должен содержать минимум 8 символов</string>
     <string name="auth_error_logout_failed">Не удалось выйти из аккаунта</string>
+    <string name="textFriendSend">запрос отправлен</string>">
+    <string name="textFriendNoSend">пользователь не найден</string>">
 
 
 </resources>
