@@ -37,6 +37,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobile_app_for_photo_sharing.screens.friends.AddFriendsScreen
+import com.example.mobile_app_for_photo_sharing.screens.friends.FriendsViewModel
 import com.example.mobile_app_for_photo_sharing.screens.profile.Login
 import com.example.mobile_app_for_photo_sharing.screens.profile.LoginViewModel
 import com.example.mobile_app_for_photo_sharing.screens.profile.AuthDestination
@@ -56,15 +57,14 @@ fun PhotoSharingApp() {
         mutableStateOf(AppDestination.FEED)
     }
 
-    // Репозиторий друзей
-    val friendRepository = remember {
-        InMemoryFriendRepository()
+    val friendsViewModel: FriendsViewModel = viewModel()
+    val friendsState by friendsViewModel.uiState.collectAsState()
+
+    LaunchedEffect(isAuthenticated) {
+        if (isAuthenticated) {
+            friendsViewModel.loadData()
+        }
     }
-
-    val friends by friendRepository.observeFriends()
-        .collectAsState(initial = emptyList())
-
-    val coroutineScope = rememberCoroutineScope()
 
     // Пока пользователь не авторизован — показываем Login
     if (loginState.isCheckingSession) {
@@ -175,7 +175,7 @@ fun PhotoSharingApp() {
 
                     FRIENDS -> {
                         FriendsScreen(
-                            friends = friends,
+                            friends = friendsState.friends,
                             onAddFriendClick = {
                                 currentDestination = ADD_FRIENDS
                             },
@@ -183,9 +183,7 @@ fun PhotoSharingApp() {
                                 currentDestination = CREATE_POST
                             },
                             onRemoveFriend = { friend ->
-                                coroutineScope.launch {
-                                    friendRepository.removeFriend(friend)
-                                }
+                                friendsViewModel.removeFriend(friend)
                             },
                             onSettingsClick = {
                                 currentDestination = SETTINGS

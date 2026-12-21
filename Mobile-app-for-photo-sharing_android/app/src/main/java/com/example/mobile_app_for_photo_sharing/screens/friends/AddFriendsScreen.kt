@@ -49,7 +49,10 @@ import com.example.mobile_app_for_photo_sharing.components.TopIcon
 import com.example.mobile_app_for_photo_sharing.screens.profile.ProfileViewModel
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 import kotlinx.coroutines.launch
-
+import androidx.compose.material3.Button
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mobile_app_for_photo_sharing.screens.friends.FriendsViewModel
 @Composable
 fun AddFriendsScreen(
     onSettingsClick: () -> Unit,
@@ -63,10 +66,18 @@ fun AddFriendsScreen(
     val profileViewModel: ProfileViewModel = viewModel()
     val state by profileViewModel.uiState.collectAsState()
 
-    val friendCodeState = state.profile?.friendCode
+    LaunchedEffect(Unit) {
+        profileViewModel.loadProfile()
+    }
 
-    var isSend = false
-    var isError = false
+    val friendsViewModel: FriendsViewModel = viewModel()
+    val friendsState by friendsViewModel.uiState.collectAsState()
+
+    LaunchedEffect(Unit) {
+        friendsViewModel.loadData()
+    }
+
+    val friendCodeState = state.profile?.friendCode
 
     Column(
         modifier = Modifier
@@ -238,21 +249,6 @@ fun AddFriendsScreen(
                         contentAlignment = Alignment.BottomStart
 
                     ) {
-                        if (isSend && !isError) {
-                            Text(
-                                text = stringResource(R.string.textFriendSend),
-                                color = AppColors.Text,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        } else if (!isSend && isError) {
-                            Text(
-                                text = stringResource(R.string.textFriendNoSend),
-                                color = AppColors.Text,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth(),
@@ -261,8 +257,7 @@ fun AddFriendsScreen(
                         ) {
                             IconButton(
                                 onClick = {
-                                    //isSend = true
-                                    //isSend = false
+                                    friendsViewModel.sendRequest(friendCode.value)
 
                                 },
                                 modifier = Modifier
@@ -282,6 +277,73 @@ fun AddFriendsScreen(
                         }
                     }
 
+                }
+                if (friendsState.isSending) {
+                    Text("Отправка заявки...")
+                }
+
+                friendsState.message?.let { message ->
+                    Text(
+                        text = message,
+                        color = AppColors.Text
+                    )
+                }
+
+                friendsState.error?.let { error ->
+                    Text(
+                        text = error,
+                        color = Color.Red
+                    )
+                }
+
+                //перенести в уведомления
+                Text(
+                    text = "Входящие заявки",
+                    color = AppColors.Text,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                if (friendsState.incomingRequests.isEmpty()) {
+                    Text(
+                        text = "Пока нет новых заявок",
+                        color = AppColors.GreyText
+                    )
+                } else {
+                    friendsState.incomingRequests.forEach { request ->
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = request.username,
+                                color = AppColors.Text,
+                                modifier = Modifier.weight(1f)
+                            )
+
+                            Button(
+                                onClick = {
+                                    friendsViewModel.acceptRequest(request.id)
+                                }
+                            ) {
+                                Text("Принять")
+                            }
+
+                            IconButton(
+                                onClick = {
+                                    friendsViewModel.rejectRequest(request.id)
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.PersonAdd,
+                                    contentDescription = "Отклонить заявку"
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
