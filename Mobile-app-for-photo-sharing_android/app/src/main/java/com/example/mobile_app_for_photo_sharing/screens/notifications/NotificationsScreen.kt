@@ -30,7 +30,9 @@ import com.example.mobile_app_for_photo_sharing.screens.friends.FriendsViewModel
 import com.example.mobile_app_for_photo_sharing.screens.profile.ProfileViewModel
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
+import com.example.mobile_app_for_photo_sharing.components.UserAvatar
 
 @Composable
 fun NotificationsScreen(
@@ -56,7 +58,9 @@ fun NotificationsScreen(
         friendsViewModel.loadData()
     }
     Column(
-        modifier = Modifier.fillMaxSize().background(AppColors.FeedBackground)
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.FeedBackground)
     ) {
         TopIcon(
             message = stringResource(R.string.textNotifications),
@@ -64,64 +68,96 @@ fun NotificationsScreen(
         )
         Box(
             modifier = Modifier
-                .fillMaxWidth().padding(16.dp)
+                .fillMaxWidth()
+                .padding(16.dp)
         ){
-        Text(
-            text = "Входящие заявки",
-            color = AppColors.Text,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold
-        )
+
 
         if (friendsState.incomingRequests.isEmpty()) {
-            Text(
-                text = "Пока нет новых заявок",
-                color = AppColors.GreyText
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .heightIn(min = 64.dp)
+                        .background(
+                            color = AppColors.FeedInBackground,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = "Пока нет новых заявок",
+                        color = AppColors.GreyText
+                    )
+                }
+            }
         } else {
             Column(
                 modifier = Modifier
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                friendsState.incomingRequests.forEach { request ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 64.dp)
-                            .background(
-                                color = AppColors.FeedInBackground,
-                                shape = RoundedCornerShape(12.dp)
-                            )
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = request.username,
-                            color = AppColors.Text,
-                            modifier = Modifier.weight(1f)
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .heightIn(min = 64.dp)
+                        .background(
+                            color = AppColors.FeedInBackground,
+                            shape = RoundedCornerShape(12.dp)
                         )
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
 
-                        IconButton(
-                            onClick = {
-                                friendsViewModel.acceptRequest(request.id)
-                            }
+                ) {
+                    friendsState.incomingRequests.forEach { request ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 64.dp)
+                                .background(
+                                    color = AppColors.FeedBackground,
+                                    shape = RoundedCornerShape(12.dp)
+                                )
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(
-                                imageVector = Icons.Outlined.PersonAdd,
-                                contentDescription = "Принять заявку"
+                            UserAvatar(
+                                name = request.username,
+                                avatarUrl = request.avatarUrl,
+                                size = 44.dp
                             )
-                        }
+                            Text(
+                                text = request.username,
+                                color = AppColors.Text,
+                                modifier = Modifier.weight(1f).padding(start = 12.dp)
+                            )
 
-                        IconButton(
-                            onClick = {
-                                friendsViewModel.rejectRequest(request.id)
+                            IconButton(
+                                onClick = {
+                                    friendsViewModel.acceptRequest(request.id)
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.PersonAdd,
+                                    contentDescription = "Принять заявку"
+                                )
                             }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = "Отклонить заявку"
-                            )
+
+                            IconButton(
+                                onClick = {
+                                    friendsViewModel.rejectRequest(request.id)
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = "Отклонить заявку"
+                                )
+                            }
                         }
                     }
                 }

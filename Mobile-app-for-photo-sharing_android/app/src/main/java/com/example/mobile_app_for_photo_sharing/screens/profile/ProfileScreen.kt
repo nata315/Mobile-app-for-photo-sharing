@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,6 +37,7 @@ fun ProfileScreen(
 ) {
     val profileViewModel: ProfileViewModel = viewModel()
     val state by profileViewModel.uiState.collectAsState()
+    val context = LocalContext.current
 
     var isEditing by rememberSaveable {
         mutableStateOf(false)
@@ -63,37 +65,52 @@ fun ProfileScreen(
         ) {
 
 
-                if (state.isLoading) {
-                    CircularProgressIndicator()
-                }else if (state.profile != null) {
+            if (state.isLoading) {
+                CircularProgressIndicator()
+            }else if (state.profile != null) {
 
-                    if (isEditing) {
-                        EditProfile(
-                            username = state.profile!!.username,
-                            email = state.email,
+                if (isEditing) {
+                    EditProfile(
+                        username = state.profile!!.username,
+                        email = state.email,
+                        avatarUrl = state.avatarUrl,
 
-                            onSaveClick = { newUsername ->
-                                profileViewModel.saveProfile(newUsername) {
-                                    isEditing = false
-                                }
-                            },
+                        onSaveClick = { newUsername, avatarUri ->
 
-                            onCancelClick = {
+                            profileViewModel.saveProfile(
+                                username = newUsername,
+                                avatarUri = avatarUri,
+                                context = context
+                            ) {
                                 isEditing = false
                             }
-                        )
-                    } else {
-                        ProfileView(
-                            username = state.profile!!.username,
-                            email = state.email,
-                            friendsCount = state.profile!!.friendsCount,
-                            publicationsCount = state.profile!!.publicationCount,
-                            onEditProfileClick = {
-                                isEditing = true
-                            }
-                        )
-                    }
+                        },
+
+                        onCancelClick = {
+                            isEditing = false
+                        }
+                    )
+                } else {
+                    ProfileView(
+                        username = state.profile!!.username,
+                        email = state.email,
+                        friendsCount = state.profile!!.friendsCount,
+                        publicationsCount = state.profile!!.publicationCount,
+                        avatarUrl = state.avatarUrl,
+
+                        onEditProfileClick = {
+                            isEditing = true
+                        }
+                    )
                 }
+            }
+            state.error?.let { error ->
+
+                Text(
+                    text = error,
+                    color = androidx.compose.ui.graphics.Color.Red
+                )
+            }
 
         }
     }

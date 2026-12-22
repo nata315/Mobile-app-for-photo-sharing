@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -29,11 +30,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import com.example.mobile_app_for_photo_sharing.R
 import com.example.mobile_app_for_photo_sharing.components.TopIcon
+import com.example.mobile_app_for_photo_sharing.components.UserAvatar
 import com.example.mobile_app_for_photo_sharing.screens.friends.AddFriendsScreen
-
+import com.example.mobile_app_for_photo_sharing.components.UserAvatar
 
 @Composable
 fun FriendsScreen(//просмотр списка друзей
@@ -77,7 +80,10 @@ fun FriendsScreen(//просмотр списка друзей
                         FriendItem(
                             friend = friend,
                             onSendClick = { onSendToFriend(friend) },
-                            onDeleteClick = { onRemoveFriend(friend) }
+                            onDeleteClick = { onRemoveFriend(friend) },
+                            avatarUrl = friend.avatarPath?.let {
+                                friend.avatarUrl
+                            }
                         )
                     }
                 }
@@ -108,25 +114,21 @@ fun FriendsScreen(//просмотр списка друзей
 private fun FriendItem(
     friend: Friend,
     onSendClick: () -> Unit,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    avatarUrl: String?
 ){
     Row(
-        modifier = Modifier.fillMaxWidth().height(48.dp).background(AppColors.FeedBackground).padding(horizontal = 6.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().height(60.dp).background(AppColors.FeedBackground,shape = RoundedCornerShape(12.dp)).padding(horizontal = 6.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ){
-        //Временный текстовый аватар
-        Box(
-            modifier = Modifier.size(34.dp).background(
-                color = AppColors.Lavender,
-                shape = CircleShape
-            ),
-            contentAlignment = Alignment.Center
-        ){
-            Text(
-                text = friend.name.take(1).uppercase(),
-                color = AppColors.Text
-            )
-        }
+        // аватар
+
+        UserAvatar(
+            name = friend.name,
+            avatarUrl = friend.avatarUrl,
+            size = 40.dp
+        )
+
         //имя друга
         Text(
             text = friend.name,
@@ -155,25 +157,18 @@ private fun FriendItem(
 private fun PostFriendItem(
     friend: Friend,
     onSendClick: () -> Unit,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    avatarUrl: String?
 ){
     Row(
         modifier = Modifier.fillMaxWidth().height(48.dp).background(AppColors.FeedBackground).padding(horizontal = 6.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ){
-        //Временный текстовый аватар
-        Box(
-            modifier = Modifier.size(34.dp).background(
-                color = AppColors.Lavender,
-                shape = CircleShape
-            ),
-            contentAlignment = Alignment.Center
-        ){
-            Text(
-                text = friend.name.take(1).uppercase(),
-                color = AppColors.Text
-            )
-        }
+        UserAvatar(
+            name = friend.name,
+            avatarUrl = friend.avatarUrl,
+            size = 52.dp
+        )
         //имя друга
         Text(
             text = friend.name,

@@ -5,6 +5,7 @@ import com.example.mobile_app_for_photo_sharing.data.model.FriendRequest
 import com.example.mobile_app_for_photo_sharing.data.remote.SupabaseClientProvider
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.rpc
+import io.github.jan.supabase.storage.storage
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -12,16 +13,36 @@ class SupabaseFriendRepository {
 
     private val supabase = SupabaseClientProvider.client
 
+    fun getAvatarUrl(avatarPath: String?): String? {
+        if (avatarPath.isNullOrBlank()) return null
+
+        return supabase.storage
+            .from("avatars")
+            .publicUrl(avatarPath)
+    }
+
     suspend fun getFriends(): List<Friend> {
-        return supabase.postgrest
+        val friends = supabase.postgrest
             .rpc("get_my_friends")
             .decodeList<Friend>()
+
+        return friends.map { friend ->
+            friend.copy(
+                avatarUrl = getAvatarUrl(friend.avatarPath)
+            )
+        }
     }
 
     suspend fun getIncomingRequests(): List<FriendRequest> {
-        return supabase.postgrest
+        val requests = supabase.postgrest
             .rpc("get_incoming_friend_requests")
             .decodeList<FriendRequest>()
+
+        return requests.map { request ->
+            request.copy(
+                avatarUrl = getAvatarUrl(request.avatarPath)
+            )
+        }
     }
 
     suspend fun sendFriendRequest(code: String) {

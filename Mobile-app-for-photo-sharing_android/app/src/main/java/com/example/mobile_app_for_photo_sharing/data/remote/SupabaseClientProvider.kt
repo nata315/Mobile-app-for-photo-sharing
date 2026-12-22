@@ -4,6 +4,7 @@ import com.example.mobile_app_for_photo_sharing.BuildConfig
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.storage.Storage
 
 object SupabaseClientProvider {
 
@@ -16,5 +17,6 @@ object SupabaseClientProvider {
             autoSaveToStorage = true
         }
         install(Postgrest)
+        install(Storage)
     }
 }

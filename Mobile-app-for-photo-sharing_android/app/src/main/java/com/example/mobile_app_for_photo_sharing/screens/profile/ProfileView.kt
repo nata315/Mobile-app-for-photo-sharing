@@ -36,10 +36,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.mobile_app_for_photo_sharing.screens.profile.EditProfile
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 
@@ -48,6 +50,7 @@ import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
 fun ProfileView(
     username: String,
     email: String,
+    avatarUrl: String?,
     friendsCount: Int,
     publicationsCount: Int,
     onEditProfileClick: () -> Unit
@@ -99,13 +102,14 @@ fun ProfileView(
                 }
             }
 
-            Image(
-                painter = ColorPainter(Color.Gray),
+            AsyncImage(
+                model = avatarUrl,
+                contentDescription = "Фото профиля",
                 modifier = Modifier
                     .padding(horizontal = 0.dp).size(150.dp).padding(bottom = 8.dp)
                     .shadow(10.dp, shape = CircleShape)
                     .clip(CircleShape),
-                contentDescription = stringResource(R.string.textUser)
+                contentScale = ContentScale.Crop
             )
         }
         Box(

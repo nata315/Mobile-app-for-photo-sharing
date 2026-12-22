@@ -102,5 +102,7 @@ dependencies {
     implementation(
         "io.github.jan-tennert.supabase:auth-kt"
     )
+    implementation(libs.supabase.storage)
+    implementation(libs.coil.compose)
 
 }

@@ -12,9 +12,16 @@ data class FriendRequest(
 
     val username: String,
 
+
+
     @SerialName("friend_code")
     val friendCode: String,
 
     @SerialName("created_at")
-    val createdAt: String
+    val createdAt: String,
+
+    @SerialName("avatar_path")
+    val avatarPath: String? = null,
+    @Transient
+    val avatarUrl: String? = null
 )
