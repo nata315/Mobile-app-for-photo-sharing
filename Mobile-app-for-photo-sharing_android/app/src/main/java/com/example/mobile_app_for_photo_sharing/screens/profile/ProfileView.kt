@@ -28,6 +28,10 @@ import coil.compose.AsyncImage
 import com.example.mobile_app_for_photo_sharing.components.UserAvatar
 import com.example.mobile_app_for_photo_sharing.data.model.PhotoItem
 import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
 fun ProfileView(
@@ -183,7 +187,7 @@ fun ProfileView(
                         }
 
                         Text(
-                            text = photo.createdAt,
+                            text = formatPhotoDate(photo.createdAt),
                             color = AppColors.GreyText,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(top = 5.dp)
@@ -212,7 +216,7 @@ fun ProfileView(
         }
     }
 
-    // Просмотр выбранного фото
+    // Полноэкранный просмотр выбранного фото
     selectedPhoto?.let { photo ->
         Dialog(
             onDismissRequest = { selectedPhoto = null },
@@ -225,26 +229,74 @@ fun ProfileView(
             ) {
                 AsyncImage(
                     model = photo.imageUrl,
-                    contentDescription = "Полный размер",
+                    contentDescription = "Полный размер фотографии",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit
                 )
 
-                IconButton(
-                    onClick = { selectedPhoto = null },
+                Row(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(16.dp)
-                        .background(
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    IconButton(
+                        onClick = { photoToDelete = photo },
+                        modifier = Modifier.background(
                             Color.Black.copy(alpha = 0.6f),
                             RoundedCornerShape(50)
                         )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.DeleteOutline,
+                            contentDescription = "Удалить фотографию",
+                            tint = Color.White
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { selectedPhoto = null },
+                        modifier = Modifier.background(
+                            Color.Black.copy(alpha = 0.6f),
+                            RoundedCornerShape(50)
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = "Закрыть",
+                            tint = Color.White
+                        )
+                    }
+                }
+
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .background(Color.Black.copy(alpha = 0.65f))
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Close,
-                        contentDescription = "Закрыть",
-                        tint = Color.White
+                    Text(
+                        text = formatPhotoDate(photo.createdAt),
+                        color = Color.LightGray,
+                        fontSize = 12.sp
                     )
+
+                    Text(
+                        text = "Получателей: ${photo.recipientsCount}",
+                        color = Color.White,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+
+                    photo.caption?.takeIf { it.isNotBlank() }?.let { caption ->
+                        Text(
+                            text = caption,
+                            color = Color.White,
+                            fontSize = 14.sp
+                        )
+                    }
                 }
             }
         }
@@ -262,6 +314,9 @@ fun ProfileView(
                 TextButton(
                     onClick = {
                         onDeletePhoto(photo)
+                        if (selectedPhoto?.messageId == photo.messageId) {
+                            selectedPhoto = null
+                        }
                         photoToDelete = null
                     }
                 ) {
@@ -276,5 +331,17 @@ fun ProfileView(
                 }
             }
         )
+    }
+}
+
+private fun formatPhotoDate(rawDate: String): String {
+    return try {
+        val instant = Instant.parse(rawDate)
+        val formatter = DateTimeFormatter
+            .ofPattern("dd.MM.yyyy HH:mm", Locale.getDefault())
+            .withZone(ZoneId.systemDefault())
+        formatter.format(instant)
+    } catch (_: Exception) {
+        rawDate.take(16).replace('T', ' ')
     }
 }

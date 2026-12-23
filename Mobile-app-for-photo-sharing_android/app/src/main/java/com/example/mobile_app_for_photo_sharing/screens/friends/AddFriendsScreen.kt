@@ -297,6 +297,7 @@ fun AddFriendsScreen(
                 }
 
                 //перенести в уведомления
+                /*
                 Text(
                     text = "Входящие заявки",
                     color = AppColors.Text,
@@ -344,7 +345,9 @@ fun AddFriendsScreen(
                             }
                         }
                     }
-                }
+
+
+                }*/
             }
         }
     }

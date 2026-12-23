@@ -136,13 +136,14 @@ private fun FriendItem(
             modifier = Modifier.weight(1f).padding(start = 8.dp)
         )
         //отправить фото
+        /*
         IconButton(onClick = onSendClick) {
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.Send,
                 contentDescription = "Отправить фотографию",
                 tint = AppColors.Text
             )
-        }
+        }*/
         //удалить друга
         IconButton(onClick = onDeleteClick) {
             Icon(

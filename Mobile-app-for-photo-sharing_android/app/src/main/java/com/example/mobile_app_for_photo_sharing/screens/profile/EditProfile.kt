@@ -49,7 +49,7 @@ fun EditProfile(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 16.dp, vertical = 20.dp)
             .heightIn(min = 450.dp)
             .shadow(10.dp, RoundedCornerShape(25.dp))
             .clip(RoundedCornerShape(25.dp))

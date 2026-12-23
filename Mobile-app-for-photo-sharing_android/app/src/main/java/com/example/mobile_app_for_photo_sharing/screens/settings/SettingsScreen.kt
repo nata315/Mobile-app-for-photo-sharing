@@ -1,6 +1,7 @@
 
 package com.example.mobile_app_for_photo_sharing.screens.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -16,7 +17,8 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            //.padding(24.dp)
+            .background(AppColors.FeedBackground),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -29,7 +31,7 @@ fun SettingsScreen(
 
         Button(
             onClick = onLogoutClick,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = AppColors.PurpleButton
             )

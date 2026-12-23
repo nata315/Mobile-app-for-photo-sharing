@@ -110,7 +110,7 @@ fun CreatePostScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(260.dp)
+                    .height(300.dp)
                     .clip(RoundedCornerShape(18.dp))
                     .background(AppColors.Lavender)
                     .clickable {
