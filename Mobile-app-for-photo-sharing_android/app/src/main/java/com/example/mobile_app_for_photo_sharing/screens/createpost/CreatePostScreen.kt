@@ -1,111 +1,313 @@
+
 package com.example.mobile_app_for_photo_sharing.screens.createpost
 
-import com.example.mobile_app_for_photo_sharing.R
-import androidx.compose.foundation.Image
+import android.net.Uri
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.ColorPainter
-import androidx.compose.ui.unit.dp
-import com.example.mobile_app_for_photo_sharing.components.AppBottomBar
-import com.example.mobile_app_for_photo_sharing.components.TopIcon
-import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.Text
+import androidx.compose.foundation.verticalScroll
+
+import androidx.compose.material3.*
+
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
-//выбор фотографии для публикации
+import coil.compose.AsyncImage
+
+import com.example.mobile_app_for_photo_sharing.components.TopIcon
+import com.example.mobile_app_for_photo_sharing.components.UserAvatar
+import com.example.mobile_app_for_photo_sharing.ui.theme.AppColors
+
 @Composable
 fun CreatePostScreen(
-    onFriendsClick:()->Unit,
-    onGalleryClick:()->Unit,
-    onCreateClick:()->Unit,
-    onNotifycationsClick:()->Unit,
-    onProfileClick:()->Unit,
-    onSettingsClick:()->Unit
-){
+    onFriendsClick: () -> Unit,
+    onGalleryClick: () -> Unit,
+    onCreateClick: () -> Unit,
+    onNotifycationsClick: () -> Unit,
+    onProfileClick: () -> Unit,
+    onSettingsClick: () -> Unit
+) {
+
+    val viewModel: CreatePostViewModel = viewModel()
+    val state by viewModel.uiState.collectAsState()
+
+    val context = LocalContext.current
+
+    var selectedImageUri by remember {
+        mutableStateOf<Uri?>(null)
+    }
+
+    var caption by remember {
+        mutableStateOf("")
+    }
+
+    val selectedFriendIds = remember {
+        mutableStateListOf<String>()
+    }
+
+    // Галерея
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        selectedImageUri = uri
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.loadFriends()
+    }
+
+    // После успешной отправки очищаем форму
+    LaunchedEffect(state.message) {
+        if (state.message != null) {
+            selectedImageUri = null
+            caption = ""
+            selectedFriendIds.clear()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.FeedBackground),
+            .background(AppColors.FeedBackground)
+    ) {
 
-
-    ){
         TopIcon(
-            message = "",
+            message = "Отправить фотографию",
             onSettingsClick = onSettingsClick
         )
 
-            Column(
-                modifier = Modifier
+        Column(
+            modifier = Modifier
                 .fillMaxSize()
-                .background(AppColors.FeedBackground),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
 
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+
+            Text(
+                text = "Выберите фотографию",
+                color = AppColors.Text,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            // Предварительный просмотр
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(AppColors.Lavender)
+                    .clickable {
+                        galleryLauncher.launch("image/*")
+                    },
+                contentAlignment = Alignment.Center
             ) {
-                Box(
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = ColorPainter(Color.Gray),
-                        modifier = Modifier.size(350.dp)
-                            .padding(horizontal = 0.dp, vertical = 20.dp)
-                            .shadow(10.dp, shape = RoundedCornerShape(16.dp))
-                            .clip(RoundedCornerShape(16.dp)),
-                        contentDescription = stringResource(R.string.textChoosePhoto)
+
+                if (selectedImageUri != null) {
+
+                    AsyncImage(
+                        model = selectedImageUri,
+                        contentDescription = "Выбранная фотография",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
                     )
+
+                } else {
+
                     Text(
-                        text = stringResource(R.string.textChoosePhoto),
-                        color = AppColors.White,
-                        fontSize = 45.sp
+                        text = "Нажмите, чтобы выбрать фото",
+                        color = AppColors.Text,
+                        fontSize = 18.sp
                     )
                 }
-                Button(
-                    onClick = {},
-                    modifier = Modifier.widthIn(350.dp),
-                    shape = RoundedCornerShape(40.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.White,       // цвет текста
-                        containerColor = AppColors.PurpleButton
-                    )     // цвет фона
+            }
 
-                ) { Text(stringResource(R.string.textEdit), fontSize = 25.sp) }
-                Button(
-                    onClick = {},
-                    modifier = Modifier.widthIn(350.dp),
-                    shape = RoundedCornerShape(40.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        contentColor = AppColors.Text,       // цвет текста
-                        containerColor = AppColors.Accent
-                    )     // цвет фона
+            Button(
+                onClick = {
+                    galleryLauncher.launch("image/*")
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(30.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.PurpleButton
+                )
+            ) {
+                Text("Выбрать фотографию")
+            }
 
-                ) { Text(stringResource(R.string.textSentPhoto), fontSize = 25.sp) }
+            // Подпись
+            OutlinedTextField(
+                value = caption,
+                onValueChange = {
+                    caption = it
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text("Подпись к фотографии")
+                },
+                placeholder = {
+                    Text("Введите сообщение...")
+                },
+                minLines = 2,
+                maxLines = 4
+            )
 
+            HorizontalDivider()
 
+            Text(
+                text = "Выберите получателей",
+                color = AppColors.Text,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            if (state.isLoadingFriends) {
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+
+            } else if (state.friends.isEmpty()) {
+
+                Text(
+                    text = "У вас пока нет друзей",
+                    color = AppColors.GreyText
+                )
+
+            } else {
+
+                Text(
+                    text = "Выбрано: ${selectedFriendIds.size}",
+                    color = AppColors.PurpleButton
+                )
+
+                state.friends.forEach { friend ->
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(AppColors.SkyBlue)
+                            .padding(10.dp),
+
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        UserAvatar(
+                            name = friend.name,
+                            avatarUrl = friend.avatarUrl,
+                            size = 48.dp
+                        )
+
+                        Text(
+                            text = friend.name,
+                            color = AppColors.Text,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(start = 12.dp)
+                        )
+
+                        Checkbox(
+                            checked = friend.id in selectedFriendIds,
+                            onCheckedChange = { checked ->
+
+                                if (checked) {
+                                    if (friend.id !in selectedFriendIds) {
+                                        selectedFriendIds.add(friend.id)
+                                    }
+                                } else {
+                                    selectedFriendIds.remove(friend.id)
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+
+            // Ошибка
+            state.error?.let { error ->
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+
+            // Успех
+            state.message?.let { message ->
+                Text(
+                    text = message,
+                    color = AppColors.PurpleButton,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            // Отправка
+            Button(
+                onClick = {
+
+                    selectedImageUri?.let { uri ->
+
+                        viewModel.sendPhoto(
+                            context = context,
+                            uri = uri,
+                            receiverIds = selectedFriendIds.toList(),
+                            caption = caption
+                        )
+                    }
+                },
+                enabled = selectedImageUri != null &&
+                        selectedFriendIds.isNotEmpty() &&
+                        !state.isSending,
+
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+
+                shape = RoundedCornerShape(30.dp),
+
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.Accent,
+                    contentColor = AppColors.Text
+                )
+            ) {
+
+                if (state.isSending) {
+
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        color = AppColors.Text
+                    )
+
+                } else {
+
+                    Text(
+                        text = "ОТПРАВИТЬ ФОТО",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
+}

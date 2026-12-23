@@ -42,7 +42,7 @@ import com.example.mobile_app_for_photo_sharing.screens.profile.Login
 import com.example.mobile_app_for_photo_sharing.screens.profile.LoginViewModel
 import com.example.mobile_app_for_photo_sharing.screens.profile.AuthDestination
 import com.example.mobile_app_for_photo_sharing.screens.settings.SettingsScreen
-
+import com.example.mobile_app_for_photo_sharing.screens.gallery.ReceivedPhotosScreen
 
 @Composable
 fun PhotoSharingApp() {
@@ -192,22 +192,7 @@ fun PhotoSharingApp() {
                     }
 
                     GALLERY -> {
-                        FeedScreen(
-                            onFriendsClick = {
-                                currentDestination = FRIENDS
-                            },
-                            onGalleryClick = {
-                                currentDestination = GALLERY
-                            },
-                            onCreateClick = {
-                                currentDestination = CREATE_POST
-                            },
-                            onNotifycationsClick = {
-                                currentDestination = NOTIFICATIONS
-                            },
-                            onProfileClick = {
-                                currentDestination = PROFILE
-                            },
+                        ReceivedPhotosScreen(
                             onSettingsClick = {
                                 currentDestination = SETTINGS
                             }
